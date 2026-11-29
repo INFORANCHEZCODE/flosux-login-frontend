@@ -1,0 +1,602 @@
+/* ==========================================================================
+   Estilos del módulo de autenticación Flosux
+   Réplica limpia y responsive del diseño oscuro característico de Flosux.
+   ========================================================================== */
+
+:root {
+  --bg-page: #060810;
+  --bg-card: rgba(39, 39, 42, 0.14);
+  --bg-tabs: rgba(0, 0, 0, 0.42);
+  --bg-tab-active: #27272a;
+  --bg-input: rgba(2, 6, 23, 0.72);
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-input: rgba(63, 63, 70, 0.75);
+  --border-focus: #71717a;
+  --text-primary: #fafafa;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+  --btn-primary: #27272a;
+  --btn-primary-hover: #3f3f46;
+  --error-color: #f87171;
+  --error-bg: rgba(248, 113, 113, 0.1);
+  --success-color: #34d399;
+  --success-bg: rgba(52, 211, 153, 0.1);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  min-height: 100vh;
+  line-height: 1.5;
+  color-scheme: dark;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Contenedor principal con halos de fondo */
+.flosux-page {
+  min-height: 100vh;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--bg-page);
+  overflow-x: hidden;
+}
+
+.flosux-bg-glow {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.glow-orb {
+  position: absolute;
+  width: 48%;
+  height: 48%;
+  border-radius: 9999px;
+  background: rgba(39, 39, 42, 0.16);
+  filter: blur(140px);
+}
+
+.glow-orb-top {
+  top: -12%;
+  left: -10%;
+}
+
+.glow-orb-bottom {
+  bottom: -12%;
+  right: -10%;
+}
+
+/* Marca en la esquina superior izquierda */
+.flosux-brand-bar {
+  position: relative;
+  z-index: 20;
+  padding: 1.75rem 2rem 0.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.flosux-logo-box {
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #27272a, #09090b);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  box-shadow: 0 0 20px rgba(255, 255, 255, 0.08);
+  flex-shrink: 0;
+}
+
+.flosux-brand-title {
+  font-size: 1.2rem;
+  font-weight: 900;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  color: var(--text-primary);
+}
+
+.flosux-brand-sub {
+  font-size: 10px;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: var(--text-muted);
+  margin-top: 0.25rem;
+}
+
+/* Área central dividida en 2 columnas */
+.flosux-main {
+  flex: 1;
+  position: relative;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1.5rem 3rem;
+}
+
+.flosux-container {
+  width: 100%;
+  max-width: 1180px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4rem;
+}
+
+/* Columna izquierda: mensaje gigante de bienvenida */
+.flosux-hero {
+  flex: 1;
+  text-align: left;
+}
+
+.flosux-hero-title {
+  font-size: clamp(2.8rem, 6vw, 5.4rem);
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: -0.04em;
+  line-height: 0.88;
+  color: var(--text-primary);
+  margin-bottom: 1.25rem;
+}
+
+.flosux-hero-tagline {
+  font-size: 1.05rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.35em;
+  color: var(--text-secondary);
+  opacity: 0.72;
+  max-width: 460px;
+}
+
+.flosux-hero-tagline span {
+  color: #71717a;
+}
+
+/* Columna derecha: tarjeta glass redondeada */
+.flosux-card-wrapper {
+  width: 100%;
+  max-width: 440px;
+  flex-shrink: 0;
+}
+
+.flosux-card {
+  background-color: var(--bg-card);
+  backdrop-filter: blur(28px);
+  -webkit-backdrop-filter: blur(28px);
+  border: 1px solid var(--border-subtle);
+  border-radius: 40px;
+  padding: 0.65rem;
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.55);
+}
+
+/* Selector de pestañas superior (Iniciar sesión / Crear cuenta) */
+.flosux-tabs {
+  display: flex;
+  padding: 0.35rem;
+  background-color: var(--bg-tabs);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 32px;
+  margin-bottom: 1.75rem;
+}
+
+.flosux-tab-btn {
+  flex: 1;
+  padding: 0.95rem 0.75rem;
+  border: none;
+  border-radius: 24px;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 10px;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.flosux-tab-btn:hover {
+  color: #cbd5e1;
+}
+
+.flosux-tab-btn.active {
+  background-color: var(--bg-tab-active);
+  color: var(--text-primary);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+}
+
+.flosux-card-body {
+  padding: 0.25rem 1.75rem 1.75rem;
+}
+
+/* Formularios e inputs */
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.05rem;
+}
+
+.form-row-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.85rem;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.input-icon {
+  position: absolute;
+  left: 0.95rem;
+  color: var(--text-muted);
+  pointer-events: none;
+  transition: color 0.2s ease;
+}
+
+.input-wrapper:focus-within .input-icon {
+  color: #ffffff;
+}
+
+.form-input {
+  width: 100%;
+  background-color: var(--bg-input);
+  border: 1px solid var(--border-input);
+  border-radius: 10px;
+  padding: 0.95rem 1rem 0.95rem 2.85rem;
+  color: #ffffff;
+  font-size: 0.92rem;
+  font-weight: 700;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.form-input.no-icon {
+  padding-left: 1rem;
+}
+
+.form-input.has-toggle {
+  padding-right: 2.85rem;
+}
+
+.form-input::placeholder {
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.form-input:focus {
+  outline: none;
+  border-color: var(--border-focus);
+  box-shadow: 0 0 0 2px rgba(82, 82, 91, 0.45);
+}
+
+.form-input.input-error {
+  border-color: var(--error-color);
+}
+
+.toggle-password-btn {
+  position: absolute;
+  right: 0.85rem;
+  background: transparent;
+  border: none;
+  color: var(--text-secondary);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.25rem;
+}
+
+.toggle-password-btn:hover {
+  color: #ffffff;
+}
+
+.field-error {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--error-color);
+}
+
+/* Alertas */
+.alert-banner {
+  padding: 0.85rem 1rem;
+  border-radius: 10px;
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.alert-error {
+  background-color: var(--error-bg);
+  color: var(--error-color);
+  border: 1px solid rgba(248, 113, 113, 0.25);
+}
+
+.alert-success {
+  background-color: var(--success-bg);
+  color: var(--success-color);
+  border: 1px solid rgba(52, 211, 153, 0.25);
+}
+
+/* Enlace recuperar contraseña */
+.forgot-row {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.link-btn-upper {
+  background: none;
+  border: none;
+  color: var(--text-secondary);
+  font-size: 10px;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.link-btn-upper:hover {
+  color: #ffffff;
+}
+
+/* Checkbox términos */
+.terms-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  padding: 0.2rem 0.1rem;
+}
+
+.terms-checkbox {
+  margin-top: 0.15rem;
+  width: 16px;
+  height: 16px;
+  accent-color: #52525b;
+  cursor: pointer;
+}
+
+.terms-label {
+  font-size: 10px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+  line-height: 1.4;
+}
+
+/* Botón principal estilo Flosux */
+.btn-flosux {
+  width: 100%;
+  height: 58px;
+  border: none;
+  border-radius: 10px;
+  background-color: var(--btn-primary);
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.35);
+  transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+.btn-flosux:hover {
+  background-color: var(--btn-primary-hover);
+}
+
+.btn-flosux:active {
+  transform: scale(0.98);
+}
+
+.btn-secondary-flosux {
+  width: 100%;
+  height: 48px;
+  border: 1px solid var(--border-input);
+  border-radius: 10px;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 10px;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+.btn-secondary-flosux:hover {
+  color: #ffffff;
+  background-color: rgba(255, 255, 255, 0.04);
+}
+
+/* Separador "O continúa con" y botones sociales */
+.oauth-divider {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0.35rem 0;
+}
+
+.oauth-divider::before {
+  content: '';
+  position: absolute;
+  inset: 50% 0 auto 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.oauth-divider span {
+  position: relative;
+  background-color: #0b0e17;
+  padding: 0 0.85rem;
+  font-size: 9px;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.25em;
+  color: var(--text-muted);
+}
+
+.oauth-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.85rem;
+}
+
+.btn-oauth-google,
+.btn-oauth-github {
+  height: 50px;
+  border-radius: 10px;
+  font-size: 10px;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  transition: transform 0.1s ease, background-color 0.2s ease;
+}
+
+.btn-oauth-google {
+  border: none;
+  background-color: #ffffff;
+  color: #0f172a;
+}
+
+.btn-oauth-google:hover {
+  background-color: #f1f5f9;
+}
+
+.btn-oauth-github {
+  background-color: #24292e;
+  border: 1px solid var(--border-subtle);
+  color: #ffffff;
+}
+
+.btn-oauth-github:hover {
+  background-color: #2f363d;
+}
+
+/* Vista de sesión iniciada */
+.dashboard-box {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+  padding-top: 0.75rem;
+}
+
+.user-pill {
+  background-color: var(--bg-input);
+  border: 1px solid var(--border-input);
+  border-radius: 12px;
+  padding: 1rem;
+  font-size: 0.88rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+/* Pie de página persistente */
+.flosux-footer {
+  position: relative;
+  z-index: 20;
+  padding: 1.25rem 2rem;
+  background-color: rgba(0, 0, 0, 0.25);
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.flosux-footer-inner {
+  max-width: 1180px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.flosux-footer-links {
+  display: flex;
+  gap: 1.5rem;
+}
+
+.flosux-footer-links span,
+.flosux-footer-copy {
+  font-size: 10px;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: var(--text-muted);
+}
+
+/* Adaptación para tablet y móvil */
+@media (max-width: 960px) {
+  .flosux-container {
+    flex-direction: column;
+    text-align: center;
+    gap: 2.25rem;
+  }
+
+  .flosux-hero {
+    text-align: center;
+  }
+
+  .flosux-hero-tagline {
+    margin: 0 auto;
+  }
+}
+
+@media (max-width: 480px) {
+  .flosux-brand-bar {
+    padding: 1.25rem 1.25rem 0.25rem;
+  }
+
+  .flosux-card-body {
+    padding: 0.25rem 1.15rem 1.35rem;
+  }
+
+  .form-row-2,
+  .oauth-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .flosux-footer-inner {
+    justify-content: center;
+    text-align: center;
+  }
+}
